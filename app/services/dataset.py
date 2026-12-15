@@ -9,11 +9,11 @@ from app.schemas.churn import DatasetRowChurn
 
 
 def load_dataset(path: Path = Path(__file__).resolve().parents[2] / "data" / "churn_dataset.csv") -> DataFrame:
-    dataset = read_csv(path).to_dict(orient="records")
+    dataset = read_csv(path).dropna().to_dict(orient="records")
     try:
         dataset = [DatasetRowChurn.model_validate(row).model_dump() for row in dataset]
     except ValidationError as exc:
-        raise exc
+        raise
     return DataFrame(dataset)
 
 
