@@ -9,9 +9,11 @@ from app.schemas.churn import DatasetRowChurn
 
 
 def load_dataset(path: Path = Path(__file__).resolve().parents[2] / "data" / "churn_dataset.csv") -> DataFrame:
-    dataset = read_csv(path).dropna().to_dict(orient="records")
+    dataset = read_csv(path).dropna()
+    if dataset.empty:
+        raise ValueError("Dataset is empty after cleaning")
     try:
-        dataset = [DatasetRowChurn.model_validate(row).model_dump() for row in dataset]
+        dataset = [DatasetRowChurn.model_validate(row).model_dump() for row in dataset.to_dict("records")]
     except ValidationError as exc:
         raise
     return DataFrame(dataset)

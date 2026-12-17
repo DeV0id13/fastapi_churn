@@ -22,7 +22,7 @@ def split_dataset(X: pd.DataFrame, y: pd.Series, test_size: float = 0.2, random_
     return X_train, X_test, y_train, y_test
 
 
-def get_split_info() -> dict[str, dict[str, int]]:
+def get_split_info() -> dict[str, dict[str, tuple[int, int] | tuple[int, ...] | int]]:
     X, y = prepare_data()
     X_train, X_test, y_train, y_test = split_dataset(X, y)
     return {
